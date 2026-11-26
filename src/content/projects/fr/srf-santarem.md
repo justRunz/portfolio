@@ -22,7 +22,7 @@ gallery:
 
 ## Contexte
 
-SRF Santarém loue des appareils de froid et de compression pour la récupération après une opération orthopédique ou une blessure sportive, avec livraison à Santarém et expédition dans tout le Portugal. J'ai conçu et développé le site seul, pour ce client réel : design, front-end, formulaire de réservation, e-mail transactionnel, déploiement et outil d'édition.
+SRF Santarém loue des appareils de froid et de compression pour la récupération après une opération orthopédique ou une blessure sportive, avec livraison à Santarém et expédition dans tout le Portugal. J'ai conçu et développé le site seul pour ce client : design, front-end, formulaire de réservation, e-mail transactionnel, déploiement et outil d'édition.
 
 ## Ce que j'ai construit
 

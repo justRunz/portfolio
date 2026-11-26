@@ -22,7 +22,7 @@ gallery:
 
 ## Context
 
-As Delícias da Célia is a family bakery in Portugal (birthday cakes, cake design, traditional sweets, catering). It is a real client project, built end to end: a site that feels as handmade as the cakes, loads fast on a phone, and that the owner can update herself.
+As Delícias da Célia is a family bakery in Portugal (birthday cakes, cake design, traditional sweets, catering). A client project built end to end, with three constraints: show off the creations, load fast on a phone, and let the owner update her prices on her own.
 
 ## What I built
 

@@ -22,7 +22,7 @@ gallery:
 
 ## Contexte
 
-As Delícias da Célia est une pâtisserie familiale du Portugal (gâteaux d'anniversaire, cake design, douceurs traditionnelles, traiteur). C'est un vrai projet client, réalisé de bout en bout : un site aussi artisanal que les gâteaux, rapide sur un téléphone, et que la propriétaire peut mettre à jour seule.
+As Delícias da Célia est une pâtisserie familiale du Portugal (gâteaux d'anniversaire, cake design, douceurs traditionnelles, traiteur). Projet client réalisé de bout en bout, avec trois contraintes : montrer les créations, charger vite sur téléphone, et laisser la propriétaire mettre à jour ses tarifs seule.
 
 ## Ce que j'ai construit
 

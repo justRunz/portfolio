@@ -22,7 +22,7 @@ gallery:
 
 ## Context
 
-SRF Santarém rents cold and compression therapy devices for recovery after orthopedic surgery or sports injuries, with delivery in Santarém and shipping across Portugal. I designed and built the site on my own for this real client: design, front end, booking form, transactional email, deployment and an editing tool.
+SRF Santarém rents cold and compression therapy devices for recovery after orthopedic surgery or sports injuries, with delivery in Santarém and shipping across Portugal. I designed and built the site on my own for this client: design, front end, booking form, transactional email, deployment and an editing tool.
 
 ## What I built
 

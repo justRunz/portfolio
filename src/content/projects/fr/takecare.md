@@ -29,18 +29,18 @@ TakeCare AI est une application mobile de santé que j'ai co-fondée. Elle propo
 
 Je travaille sur les deux côtés du produit : l'application mobile ([takecare-app](https://github.com/TakeCareOrg/takecare-app)) et l'API ([takecare-backend](https://github.com/TakeCareOrg/takecare-backend)).
 
-- Application React Native / Expo avec parcours d'accueil et d'authentification, chat, quiz de santé, profil et écrans d'accueil, en plusieurs langues (i18next).
+- Application React Native / Expo : inscription et connexion, chat, quiz de santé, profil et écran d'accueil, en plusieurs langues (i18next).
 - API Node.js / Express / MongoDB en TypeScript : authentification, quiz, chat, gamification, administration, documentée avec Swagger.
 - Chiffrement des données de santé avec HashiCorp Vault : j'ai conçu et implémenté le chiffrement champ par champ des réponses au quiz de santé, avec une clé de contexte propre à chaque utilisateur, avant leur enregistrement en base.
 - Chaîne de livraison avec GitHub Actions, Docker, NGINX et Cloudflare, et une pile de supervision Prometheus / Grafana.
 
 ## Points techniques
 
-- **Données de santé protégées** : les champs sensibles du quiz de santé sont chiffrés un par un via HashiCorp Vault, avec un contexte propre à chaque utilisateur, avant d'arriver en base.
+- **Données de santé protégées** : aucune réponse sensible n'est stockée en clair, et une fuite de la base ne suffit pas à les lire sans accès à Vault.
 - **Validation et sécurité** : schémas Zod, Helmet, jetons JWT, hachage des mots de passe.
 - **Qualité** : tests Jest et Supertest, ESLint, Prettier et hooks Husky.
 - **Exploitation** : déploiement par branche (production et bêta) sur un VPS, avec métriques exposées pour Prometheus.
 
 ## Résultat
 
-Un produit utilisé en conditions réelles par plus d'une centaine de testeurs, et reconnu par plusieurs programmes d'accompagnement et concours.
+Plus d'une centaine de testeurs en conditions réelles, les prix PROTOT'UP et Coding Show de l'ESIEE-IT, et une présentation à VivaTech 2025.

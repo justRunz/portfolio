@@ -5,7 +5,8 @@
     "stack": "Stack",
     "contact": "Contact",
     "menu": "Menu",
-    "theme": "Toggle theme"
+    "theme": "Toggle theme",
+    "close": "Close menu"
   },
   "hero": {
     "role": "Rui Carvalho — Paris",

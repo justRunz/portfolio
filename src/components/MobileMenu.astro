@@ -1,0 +1,108 @@
+---
+// Mobile-only full-screen menu. Opens as a circle growing from the Menu button (same feel as the
+// delicias-da-celia drawer). Native <dialog>: Esc and focus trap for free.
+import { profile } from '../data/profile';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  labels: { menu: string; close: string; items: { href: string; label: string }[] };
+}
+const { lang, labels } = Astro.props;
+const socials = [
+  { label: 'GitHub', href: profile.github },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: 'CV', href: profile.cv[lang] },
+];
+---
+<button type="button" data-menu-open aria-haspopup="dialog" aria-label={labels.menu} class="grid h-8 w-8 place-items-center rounded-full border border-line text-fg transition-colors duration-300 hover:border-accent hover:text-accent md:hidden">
+  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+</button>
+
+<dialog data-menu class="mobile-menu m-0 h-[100dvh] max-h-none w-screen max-w-none bg-bg p-0 text-fg md:hidden">
+  <div class="flex h-full flex-col px-6 pb-10 pt-4">
+    <div class="flex justify-end">
+      <button type="button" data-menu-close aria-label={labels.close} class="grid h-10 w-10 place-items-center rounded-full border border-line transition-colors duration-300 hover:border-accent hover:text-accent">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <nav class="mt-10 flex-1" aria-label={labels.menu}>
+      <ul class="space-y-2">
+        {labels.items.map((it, i) => (
+          <li data-menu-item>
+            <a href={it.href} data-menu-link class="group flex items-baseline gap-4 border-b border-line py-4">
+              <span class="label tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <span class="font-display text-5xl transition-colors duration-300 group-hover:text-accent">{it.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ul data-menu-item class="label flex gap-6">
+      {socials.map((s) => <li><a href={s.href} class="hover:text-fg" target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">{s.label}</a></li>)}
+    </ul>
+  </div>
+</dialog>
+
+<style>
+  .mobile-menu::backdrop { background: transparent; }
+</style>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+
+  const EASE = 'cubic-bezier(0.87, 0, 0.13, 1)';
+
+  function init() {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-menu]');
+    const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+    if (!dialog || !opener) return;
+    const items = [...dialog.querySelectorAll<HTMLElement>('[data-menu-item]')];
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const circle = () => {
+      const r = opener.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      return [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`];
+    };
+
+    const open = () => {
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      if (still()) return;
+      dialog.animate({ clipPath: circle() }, { duration: 750, easing: EASE });
+      items.forEach((el, i) =>
+        el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 500, delay: 280 + i * 60, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
+    };
+
+    const close = async () => {
+      if (!dialog.open) return;
+      if (!still()) await dialog.animate({ clipPath: circle().reverse() }, { duration: 550, easing: EASE, fill: 'forwards' }).finished;
+      dialog.close();
+      dialog.getAnimations().forEach((a) => a.cancel());
+      document.documentElement.style.overflow = '';
+    };
+
+    opener.addEventListener('click', open);
+    dialog.querySelector('[data-menu-close]')!.addEventListener('click', close);
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); }); // Esc → animated close
+    dialog.querySelectorAll<HTMLAnchorElement>('[data-menu-link]').forEach((a) =>
+      a.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await close();
+        const url = new URL(a.href);
+        const target = url.pathname === location.pathname && url.hash && document.querySelector(url.hash);
+        if (target) {
+          // Same page: scroll straight to the section (the router's hash handling lands short)
+          history.pushState(null, '', url.hash);
+          target.scrollIntoView({ behavior: still() ? 'auto' : 'smooth' });
+        } else {
+          navigate(a.href);
+        }
+      }));
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>

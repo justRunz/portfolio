@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import MobileMenu from '../components/MobileMenu.astro';
 import { t, type Lang } from '../i18n';
 import { profile } from '../data/profile';
 import '../styles/global.css';
@@ -71,14 +72,14 @@ const pageTitle = title ? `${title} — ${profile.name}` : d.meta.title;
       <div class="scroll-progress" aria-hidden="true"></div>
       <div class="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 md:px-10">
         <a href={`/${lang}/`} class="font-display text-2xl leading-none">{profile.name}</a>
-        <nav class="flex items-center gap-6 text-sm text-muted" aria-label="Navigation">
+        <nav class="flex items-center gap-3 text-sm text-muted md:gap-6" aria-label="Navigation">
           {nav.map((k) => <a href={`/${lang}/#${k}`} class="hidden transition-colors duration-300 hover:text-fg md:inline">{d.nav[k]}</a>)}
-          <a href={`/${lang}/#contact`} class="transition-colors duration-300 hover:text-fg md:hidden">{d.nav.menu}</a>
           <button type="button" data-theme-toggle aria-label={d.nav.theme} title={d.nav.theme} class="md:hidden grid h-8 w-8 place-items-center rounded-full border border-line text-fg transition-colors duration-300 hover:border-accent hover:text-accent">
             <svg class="ti-sun h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
             <svg class="ti-moon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
           </button>
-          <a href={otherHref} data-lang-switch hreflang={other} lang={other} aria-label={other === 'en' ? 'English' : 'Français'} class="rounded-full border border-line px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent">{other}</a>
+          <a href={otherHref} data-lang-switch hreflang={other} lang={other} aria-label={other === 'en' ? 'English' : 'Français'} class="grid h-8 w-8 place-items-center rounded-full border border-line text-[10px] font-medium uppercase tracking-[0.08em] text-fg transition-colors duration-300 hover:border-accent hover:text-accent">{other}</a>
+          <MobileMenu lang={lang} labels={{ menu: d.nav.menu, close: d.nav.close, items: nav.map((k) => ({ href: `/${lang}/#${k}`, label: d.nav[k] })) }} />
         </nav>
       </div>
     </header>

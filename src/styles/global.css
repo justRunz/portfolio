@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
-@import "@fontsource/instrument-serif";
+@import "@fontsource-variable/crimson-pro/wght.css";
+@import "@fontsource-variable/crimson-pro/wght-italic.css";
 
 /* Dark is the default */
 :root {
@@ -51,7 +52,7 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Crimson Pro Variable", "Crimson Pro", Georgia, serif;
 }
 
 body {
@@ -128,8 +129,11 @@ body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialias
 
 /* Markdown body */
 .prose-ed > * + * { margin-top: 1.25rem; }
-.prose-ed h2 { margin-top: 3.5rem; font-family: var(--font-display); font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.01em; }
-.prose-ed h3 { margin-top: 2.5rem; font-family: var(--font-display); font-size: 1.6rem; }
+.prose-ed h2 { margin-top: 3.5rem; font-family: var(--font-display); font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.015em; }
+.prose-ed h3 { margin-top: 2.5rem; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.01em; }
+
+/* Display titles (Crimson Pro): slightly tightened tracking */
+.font-display { letter-spacing: -0.015em; }
 .prose-ed p, .prose-ed li { color: color-mix(in srgb, var(--fg) 82%, var(--muted)); }
 .prose-ed ul { list-style: none; padding: 0; }
 .prose-ed ul li { position: relative; padding-left: 1.5rem; }

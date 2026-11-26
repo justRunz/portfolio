@@ -9,7 +9,7 @@ const { id, n, label, title } = Astro.props;
       <div class="md:col-span-3">
         <div class="reveal md:sticky md:top-28">
           <p class="label">{n} / {label}</p>
-          <h2 class="mt-4 font-display text-5xl leading-[0.95] tracking-[-0.02em] md:text-6xl [&_em]:italic" set:html={title} />
+          <h2 class="mt-4 font-display text-5xl leading-[0.95] md:text-6xl [&_em]:italic" set:html={title} />
         </div>
       </div>
       <div class="mt-12 md:col-span-9 md:col-start-4 md:mt-0">

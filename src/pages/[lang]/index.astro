@@ -59,9 +59,9 @@ const container = 'mx-auto max-w-[1400px] px-6 md:px-10';
     <div class:list={[container, 'hero-exit relative flex min-h-[calc(100dvh-3.7rem)] flex-col py-10 md:px-20']}>
       <div class="flex flex-1 flex-col items-center justify-center py-16 text-center">
         <p data-hero class="label mb-8">{d.hero.role}</p>
-        <h1 class="leading-[0.95] tracking-[-0.035em]">
-          <span data-hero class="block font-sans text-[clamp(3.25rem,8.5vw,8.5rem)] font-medium">{d.hero.line1}</span>
-          <span data-hero class="hero-gradient block pb-[0.08em] pr-[0.06em] font-display text-[clamp(3.75rem,10vw,10rem)] italic">{d.hero.line2}</span>
+        <h1 class="leading-[0.9]">
+          <span data-hero class="block font-display text-[clamp(3.5rem,9.5vw,9.5rem)]">{d.hero.line1}</span>
+          <span data-hero class="hero-gradient block pb-[0.08em] pr-[0.06em] font-display text-[clamp(3.5rem,9.5vw,9.5rem)] italic">{d.hero.line2}</span>
         </h1>
       </div>
 
@@ -124,7 +124,7 @@ const container = 'mx-auto max-w-[1400px] px-6 md:px-10';
     <div class={container}>
       <div class="glass reveal-zoom px-6 py-16 md:px-16 md:py-24">
         <p class="label">04 / {d.contact.label}</p>
-        <h2 class="mt-6 font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.88] tracking-[-0.02em] [&_em]:italic" set:html={d.contact.title} />
+        <h2 class="mt-6 font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.9] tracking-[-0.02em] [&_em]:italic" set:html={d.contact.title} />
         <p class="mt-8 max-w-[60ch] text-muted">{d.contact.hint}</p>
         <a href={`mailto:${profile.email}`} class="u-link mt-6 inline-block break-all pb-2 font-display text-3xl md:text-6xl">{profile.email}</a>
         <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3">

@@ -53,12 +53,12 @@ const pageTitle = title ? `${title} — ${profile.name}` : d.meta.title;
             apply();
             document.dispatchEvent(new Event('themechange'));
           };
-          // Straight reveal opening from the vertical center line out to both edges
+          // Rounded reveal: a tall ellipse opening from the vertical center line out to both edges
           if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
           root.classList.add('theme-transition');
           const vt = document.startViewTransition(swap);
           vt.ready.then(() => root.animate(
-            { clipPath: ['inset(0 50% 0 50%)', 'inset(0 0 0 0)'] },
+            { clipPath: ['ellipse(0% 140% at 50% 50%)', 'ellipse(60% 140% at 50% 50%)'] },
             { duration: 1100, easing: 'cubic-bezier(0.87, 0, 0.13, 1)', pseudoElement: '::view-transition-new(root)' },
           ));
           vt.finished.finally(() => root.classList.remove('theme-transition'));
@@ -70,7 +70,7 @@ const pageTitle = title ? `${title} — ${profile.name}` : d.meta.title;
   <body class="flex min-h-[100dvh] flex-col">
     <header class="sticky top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-md">
       <div class="scroll-progress" aria-hidden="true"></div>
-      <div class="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 md:px-10">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 md:px-16">
         <a href={`/${lang}/`} class="font-display text-2xl leading-none">{profile.name}</a>
         <nav class="flex items-center gap-3 text-sm text-muted md:gap-6" aria-label="Navigation">
           {nav.map((k) => <a href={`/${lang}/#${k}`} class="hidden transition-colors duration-300 hover:text-fg md:inline">{d.nav[k]}</a>)}
@@ -92,7 +92,7 @@ const pageTitle = title ? `${title} — ${profile.name}` : d.meta.title;
     </div>
     <main class="flex-1"><slot /></main>
     <footer class="border-t border-line">
-      <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-8 md:px-10">
+      <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-8 md:px-16">
         <p class="label">{profile.name} · {new Date().getFullYear()}</p>
         <a href="#top" class="label transition-colors duration-300 hover:text-fg">{d.footer.top} ↑</a>
       </div>

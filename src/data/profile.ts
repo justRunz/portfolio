@@ -7,7 +7,7 @@ export const profile = {
   email: 'ruimiguel.gcarvalho@gmail.com',
   github: 'https://github.com/justRunz',
   linkedin: 'https://www.linkedin.com/in/rui-carvalho-dev/',
-  cv: '/cv.pdf',
+  cv: { fr: '/cv-fr.pdf', en: '/cv-en.pdf' } as L,
   location: 'Paris',
 } as const;
 

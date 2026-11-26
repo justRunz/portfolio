@@ -26,7 +26,7 @@ const href = (id: string) => `/${lang}/projets/${slug(id)}`;
 const links = [
   { label: 'GitHub', href: profile.github },
   { label: 'LinkedIn', href: profile.linkedin },
-  { label: d.hero.cv, href: profile.cv },
+  { label: d.hero.cv, href: profile.cv[lang] },
   { label: d.hero.email, href: `mailto:${profile.email}` },
 ];
 const linkCls = 'group inline-flex items-center gap-1.5 border-b border-line pb-0.5 text-sm transition-colors duration-300 hover:border-accent hover:text-accent';

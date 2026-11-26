@@ -1,0 +1,44 @@
+---
+// Infinite logo marquee, one row per stack group. Logos are inlined at build time from simple-icons.
+import * as icons from 'simple-icons';
+import type { Tech } from '../data/profile';
+
+interface Props { label: string; items: Tech[]; reverse?: boolean; duration?: number }
+const { label, items, reverse = false, duration = 40 } = Astro.props;
+
+const bySlug = new Map(Object.values(icons).filter((i: any) => i?.slug).map((i: any) => [i.slug, i]));
+// Brand colour on hover, unless it would vanish on that theme's background.
+const lum = (hex: string) => {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const chips = items.map((t) => {
+  const icon = t.icon ? bySlug.get(t.icon) : undefined;
+  const hex = icon?.hex;
+  return {
+    ...t,
+    path: icon?.path as string | undefined,
+    onDark: hex && lum(hex) > 0.25 ? `#${hex}` : 'var(--fg)',
+    onLight: hex && lum(hex) < 0.6 ? `#${hex}` : 'var(--fg)',
+  };
+});
+---
+<div class={reverse ? 'reveal-right' : 'reveal-left'}>
+  <p class="label mb-4">{label}</p>
+  <div class:list={['marquee', reverse && 'marquee-reverse']} style={`--dur:${duration}s`}>
+    <div class="marquee-track">
+      {[0, 1].map((copy) => (
+        <ul class="marquee-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {chips.map((c) => (
+            <li class="tech-chip" style={`--brand-d:${c.onDark};--brand-l:${c.onLight}`}>
+              {c.path
+                ? <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true"><path d={c.path} /></svg>
+                : <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true"></span>}
+              <span>{c.name}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</div>

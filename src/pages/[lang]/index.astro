@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import StickySection from '../../components/StickySection.astro';
+import StackMarquee from '../../components/StackMarquee.astro';
+import LightfallBg from '../../components/LightfallBg.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { t, locales, type Lang } from '../../i18n';
+import { profile, stack, spokenLanguages, timeline } from '../../data/profile';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.id.startsWith(`${lang}/`))
+  .sort((a, b) => a.data.order - b.data.order);
+const featured = projects.find((p) => p.data.featured);
+const rest = projects.filter((p) => p !== featured);
+const slug = (id: string) => id.split('/').slice(1).join('/').replace(/\.md$/, '');
+const href = (id: string) => `/${lang}/projets/${slug(id)}`;
+
+const links = [
+  { label: 'GitHub', href: profile.github },
+  { label: 'LinkedIn', href: profile.linkedin },
+  { label: d.hero.cv, href: profile.cv },
+  { label: d.hero.email, href: `mailto:${profile.email}` },
+];
+const linkCls = 'group inline-flex items-center gap-1.5 border-b border-line pb-0.5 text-sm transition-colors duration-300 hover:border-accent hover:text-accent';
+const container = 'mx-auto max-w-[1400px] px-6 md:px-10';
+---
+<Base lang={lang}>
+  <section id="hero" class="relative isolate overflow-hidden">
+    <LightfallBg class="hero-parallax" />
+
+    <!-- Left rail: theme + scroll -->
+    <div class="absolute inset-y-0 left-3 z-10 hidden flex-col items-center justify-end pb-12 md:flex lg:left-5">
+      <a href="#projets" class="label flex flex-col items-center gap-3 hover:text-fg">
+        <span class="[writing-mode:vertical-rl] rotate-180">{d.hero.scroll}</span>
+        <span class="scroll-line block h-12 w-px bg-line"></span>
+      </a>
+    </div>
+
+    <!-- Right rail: socials -->
+    <div class="absolute inset-y-0 right-4 z-10 hidden items-center md:flex lg:right-8">
+    <ul class="label flex gap-4 [writing-mode:vertical-rl]">
+      {links.slice(0, 3).map((l, i) => (
+        <li class="flex items-center gap-4">
+          {i > 0 && <span aria-hidden="true">/</span>}
+          <a href={l.href} class="transition-colors hover:text-accent" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{l.label}</a>
+        </li>
+      ))}
+    </ul>
+    </div>
+
+    <div class:list={[container, 'hero-exit relative flex min-h-[calc(100dvh-3.7rem)] flex-col py-10 md:px-20']}>
+      <div class="flex flex-1 flex-col items-center justify-center py-16 text-center">
+        <p data-hero class="label mb-8">{d.hero.role}</p>
+        <h1 class="leading-[0.95] tracking-[-0.035em]">
+          <span data-hero class="block font-sans text-[clamp(3.25rem,8.5vw,8.5rem)] font-medium">{d.hero.line1}</span>
+          <span data-hero class="hero-gradient block pb-[0.08em] pr-[0.06em] font-display text-[clamp(3.75rem,10vw,10rem)] italic">{d.hero.line2}</span>
+        </h1>
+      </div>
+
+      <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+        <div data-hero class="max-w-[38ch]">
+          <p class="text-sm leading-relaxed text-muted">{d.hero.bio}</p>
+          <a href="#parcours" class={linkCls + ' mt-5'}>{d.hero.more}<Arrow class="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+        </div>
+        <a data-hero href={`mailto:${profile.email}`} class="glass group inline-flex shrink-0 items-center gap-3 self-start whitespace-nowrap rounded-full px-5 py-3 text-sm transition-colors hover:text-accent md:self-auto">
+          <span class="pulse-dot h-2 w-2 rounded-full bg-accent"></span>{d.hero.available}
+          <Arrow class="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <StickySection id="projets" n="01" label={d.projects.label} title={d.projects.title}>
+          {featured && (
+            <div class="glass mb-10 px-6 md:px-10">
+              <p class="label pt-8">{d.projects.featured}</p>
+              <ProjectRow big href={href(featured.id)} index={1} {...featured.data} />
+            </div>
+          )}
+          <div class="border-b border-line">
+            {rest.map((p, i) => <ProjectRow href={href(p.id)} index={i + 2} {...p.data} />)}
+          </div>
+          {projects.length === 0 && <p class="text-muted">{d.projects.empty}</p>}
+  </StickySection>
+
+  <StickySection id="parcours" n="02" label={d.timeline.label} title={d.timeline.title}>
+        <ol>
+          {timeline.map((e) => (
+            <li class="reveal draw-line grid gap-2 border-t border-line py-10 md:grid-cols-9 md:gap-6">
+              <p class="label tabular-nums md:col-span-2 md:pt-3">{e.years}</p>
+              <div class="md:col-span-7">
+                <h3 class="font-display text-3xl leading-tight">{e.role[lang]}</h3>
+                <p class="mt-1 text-fg">{e.place[lang]}</p>
+                <p class="mt-3 max-w-[60ch] text-muted">{e.line[lang]}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+  </StickySection>
+
+  <StickySection id="stack" n="03" label={d.stack.label} title={d.stack.title}>
+          <div class="space-y-10">
+            {stack.map((g, i) => <StackMarquee label={g.label[lang]} items={g.items} reverse={i % 2 === 1} duration={36 + i * 4} />)}
+          </div>
+          <div class="reveal mt-16">
+            <p class="label mb-4">{d.stack.languages}</p>
+            <ul class="flex flex-wrap gap-3">
+              {spokenLanguages.map((l) => (
+                <li class="tech-chip">{l.name[lang]}<span class="opacity-60">{l.level[lang]}</span></li>
+              ))}
+            </ul>
+          </div>
+  </StickySection>
+
+  <section id="contact" class="scroll-mt-16 py-24 md:py-36">
+    <div class={container}>
+      <div class="glass reveal-zoom px-6 py-16 md:px-16 md:py-24">
+        <p class="label">04 / {d.contact.label}</p>
+        <h2 class="mt-6 font-display text-[clamp(3.5rem,10vw,9rem)] leading-[0.88] tracking-[-0.02em] [&_em]:italic" set:html={d.contact.title} />
+        <p class="mt-8 max-w-[60ch] text-muted">{d.contact.hint}</p>
+        <a href={`mailto:${profile.email}`} class="u-link mt-6 inline-block break-all pb-2 font-display text-3xl md:text-6xl">{profile.email}</a>
+        <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+          {links.slice(0, 3).map((l) => (
+            <li>
+              <a href={l.href} class={linkCls} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {l.label}<Arrow class="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { animate, stagger } from 'motion';
+  document.addEventListener('astro:page-load', () => {
+    const els = document.querySelectorAll<HTMLElement>('[data-hero]');
+    if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    els.forEach((el) => (el.style.opacity = '0'));
+    animate(els, { opacity: [0, 1], y: [40, 0] }, { type: 'spring', stiffness: 90, damping: 18, delay: stagger(0.1) });
+  });
+</script>

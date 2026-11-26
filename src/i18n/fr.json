@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "projets": "Projets",
+    "parcours": "Parcours",
+    "stack": "Stack",
+    "contact": "Contact",
+    "menu": "Menu",
+    "theme": "Changer de thème"
+  },
+  "hero": {
+    "role": "Rui Carvalho — Paris",
+    "available": "Disponible pour un CDI",
+    "first": "Rui",
+    "last": "Carvalho",
+    "bio": "Développeur full-stack React, TypeScript et Node.js. 4 ans d’alternance chez Helean et AMSILABS sur des applications web et mobiles.",
+    "cv": "CV",
+    "email": "Email",
+    "line1": "Développeur",
+    "line2": "full-stack.",
+    "more": "En savoir plus",
+    "scroll": "Scroll",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "projects": {
+    "label": "Projets",
+    "title": "Mes <em>projets</em>",
+    "featured": "Projet phare",
+    "empty": "Les projets arrivent bientôt."
+  },
+  "timeline": {
+    "label": "Parcours",
+    "title": "Mon <em>parcours</em>"
+  },
+  "stack": {
+    "label": "Stack",
+    "title": "Ma boîte <br class=\"hidden md:inline\" />à <em>outils</em>",
+    "languages": "Langues"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Parlons-<em>en</em>.",
+    "hint": "Un projet, une mission, une question : écrivez-moi."
+  },
+  "project": {
+    "back": "Retour aux projets",
+    "role": "Rôle",
+    "year": "Année",
+    "stack": "Stack",
+    "repo": "Code source",
+    "demo": "Démo",
+    "next": "Projet suivant",
+    "gallery": "Aperçu",
+    "open": "Agrandir l’image",
+    "close": "Fermer",
+    "prev": "Image précédente",
+    "nextImage": "Image suivante"
+  },
+  "footer": {
+    "top": "Haut de page"
+  },
+  "meta": {
+    "title": "Rui Carvalho — Développeur full-stack",
+    "description": "Rui Carvalho, développeur full-stack JavaScript/TypeScript à Paris. Projets, parcours et contact."
+  }
+}

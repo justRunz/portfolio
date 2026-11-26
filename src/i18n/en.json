@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "projets": "Projects",
+    "parcours": "Background",
+    "stack": "Stack",
+    "contact": "Contact",
+    "menu": "Menu",
+    "theme": "Toggle theme"
+  },
+  "hero": {
+    "role": "Rui Carvalho — Paris",
+    "available": "Open to full-time roles",
+    "first": "Rui",
+    "last": "Carvalho",
+    "bio": "Full-stack developer working with React, TypeScript and Node.js. 4 years of work-study at Helean and AMSILABS on web and mobile apps.",
+    "cv": "CV",
+    "email": "Email",
+    "line1": "Full-stack",
+    "line2": "developer.",
+    "more": "Know more",
+    "scroll": "Scroll",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "My <em>projects</em>",
+    "featured": "Featured",
+    "empty": "Projects are coming soon."
+  },
+  "timeline": {
+    "label": "Background",
+    "title": "My <em>journey</em>"
+  },
+  "stack": {
+    "label": "Stack",
+    "title": "My <br class=\"hidden md:inline\" /><em>toolbox</em>",
+    "languages": "Languages"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Let’s <em>talk</em>.",
+    "hint": "A project, a mission, a question: write to me."
+  },
+  "project": {
+    "back": "Back to projects",
+    "role": "Role",
+    "year": "Year",
+    "stack": "Stack",
+    "repo": "Source code",
+    "demo": "Demo",
+    "next": "Next project",
+    "gallery": "Preview",
+    "open": "Enlarge image",
+    "close": "Close",
+    "prev": "Previous image",
+    "nextImage": "Next image"
+  },
+  "footer": {
+    "top": "Back to top"
+  },
+  "meta": {
+    "title": "Rui Carvalho — Full-stack developer",
+    "description": "Rui Carvalho, JavaScript/TypeScript full-stack developer based in Paris. Projects, background and contact."
+  }
+}

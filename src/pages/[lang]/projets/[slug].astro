@@ -1,0 +1,115 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Lightbox from '../../../components/Lightbox.astro';
+import LightfallBg from '../../../components/LightfallBg.astro';
+import Base from '../../../layouts/Base.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { t, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const slugOf = (id: string) => id.split('/').slice(1).join('/').replace(/\.md$/, '');
+  const all = await getCollection('projects');
+  return all.map((entry) => {
+    const lang = entry.id.split('/')[0];
+    const siblings = all.filter((e) => e.id.startsWith(`${lang}/`)).sort((a, b) => a.data.order - b.data.order);
+    const i = siblings.indexOf(entry);
+    const next = siblings.length > 1 ? siblings[(i + 1) % siblings.length] : undefined;
+    return {
+      params: { lang, slug: slugOf(entry.id) },
+      props: { entry, next: next && { slug: slugOf(next.id), title: next.data.title } },
+    };
+  });
+}
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, year, stack, role, repo, demo, icon, gallery = [] } = entry.data;
+// Large versions for the lightbox (thumbnails stay small)
+const browserShots = gallery.length > 0 && gallery.every((g) => g.browser);
+const domain = demo ? new URL(demo).hostname.replace(/^www\./, '') : '';
+const full = await Promise.all(gallery.map((g) => getImage({ src: g.src, width: Math.min(g.src.width, 1600), format: 'webp' })));
+
+const linkCls = 'group inline-flex items-center gap-1.5 text-accent underline-offset-4 hover:underline';
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Base lang={lang} title={title} description={summary}>
+  <article class="mx-auto max-w-[1400px] px-6 pb-24 pt-32 md:px-10 md:pb-36">
+    <header class="relative isolate">
+      <!-- light rain bleeds to the screen edges behind the project header -->
+      <div class="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden" style="top:-8rem">
+        <LightfallBg opacity={0.25} />
+      </div>
+      <a href={`/${lang}/#projets`} class="label transition-colors duration-300 hover:text-fg">← {d.project.back}</a>
+      {icon && <Image src={icon} alt="" width={160} height={160} class="mt-10 h-16 w-16 rounded-2xl md:h-20 md:w-20" loading="eager" />}
+      <h1 class:list={[icon ? 'mt-6' : 'mt-10', 'font-display text-[clamp(3rem,8vw,7rem)] leading-[0.92] tracking-[-0.02em]']}>{title}</h1>
+      <p class="mt-6 max-w-[60ch] text-xl text-muted">{summary}</p>
+
+      <dl class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-8 md:grid-cols-12">
+        <div class="md:col-span-2"><dt class="label">{d.project.year}</dt><dd class="mt-2 tabular-nums">{year}</dd></div>
+        <div class="md:col-span-3"><dt class="label">{d.project.role}</dt><dd class="mt-2">{role}</dd></div>
+        <div class="col-span-2 md:col-span-4"><dt class="label">{d.project.stack}</dt><dd class="mt-2">{stack.join(' · ')}</dd></div>
+        {(repo || demo) && (
+          <div class="col-span-2 flex flex-col gap-2 md:col-span-3">
+            {repo && <a href={repo} class={linkCls} {...ext}>{d.project.repo}<Arrow class="h-3 w-3" /></a>}
+            {demo && <a href={demo} class={linkCls} {...ext}>{d.project.demo}<Arrow class="h-3 w-3" /></a>}
+          </div>
+        )}
+      </dl>
+    </header>
+
+    {browserShots && (
+      <section class="mt-16 grid gap-6 md:grid-cols-2 xl:grid-cols-3" aria-label={d.project.gallery}>
+        {gallery.map((g, i) => (
+          <figure class="reveal md:first:col-span-2 xl:first:col-span-1">
+            <button type="button" data-lb={i} data-full={full[i].src} data-w={full[i].attributes.width} data-h={full[i].attributes.height} data-alt={g.alt} aria-label={`${d.project.open} : ${g.alt}`} class="group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line text-left">
+              <span class="flex items-center gap-1 border-b border-line bg-fg/[0.03] px-2.5 py-1.5" aria-hidden="true">
+                <span class="h-1.5 w-1.5 rounded-full bg-fg/15"></span><span class="h-1.5 w-1.5 rounded-full bg-fg/15"></span><span class="h-1.5 w-1.5 rounded-full bg-fg/15"></span>
+                <span class="ml-2 truncate text-[10px] leading-none text-muted">{domain}</span>
+              </span>
+              <span class="block overflow-hidden">
+                <Image src={g.src} alt={g.alt} widths={[480, 800, 1200]} sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 90vw" class="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+              </span>
+            </button>
+            <figcaption class="mt-3 text-sm text-muted">{g.alt}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    {gallery.length > 0 && !browserShots && (
+      <section class="mt-16 flex flex-col items-center gap-6 md:grid md:grid-cols-2 xl:flex xl:flex-row xl:items-end xl:justify-center" aria-label={d.project.gallery}>
+        {gallery.map((g, i) => {
+          const lb = { 'data-lb': i, 'data-full': full[i].src, 'data-w': full[i].attributes.width, 'data-h': full[i].attributes.height, 'data-alt': g.alt, 'aria-label': `${d.project.open} : ${g.alt}` };
+          return g.screen ? (
+            <figure class="reveal w-[min(60vw,240px)] md:h-[440px] md:w-auto md:odd:justify-self-end md:even:justify-self-start xl:h-[340px] 2xl:h-[380px]">
+              <button type="button" {...lb} class="block h-full w-full cursor-zoom-in transition-transform duration-500 ease-out hover:scale-[1.02]">
+                <Image src={g.src} alt={g.alt} widths={[240, 480]} sizes="240px" class="h-auto w-full rounded-[1.5rem] border border-line md:h-full md:w-auto" />
+              </button>
+            </figure>
+          ) : (
+            <figure class="glass reveal flex items-center justify-center p-5 md:h-[320px] md:w-full xl:h-[340px] xl:w-auto 2xl:h-[380px]">
+              <button type="button" {...lb} class="flex h-full cursor-zoom-in items-center transition-transform duration-500 ease-out hover:scale-[1.02]">
+                <Image src={g.src} alt={g.alt} widths={[400, 700, 1000]} sizes="(min-width: 768px) 45vw, 85vw" class="h-auto max-h-[420px] w-auto md:h-full md:max-h-none" />
+              </button>
+            </figure>
+          );
+        })}
+      </section>
+    )}
+
+    {gallery.length > 0 && <Lightbox close={d.project.close} prev={d.project.prev} next={d.project.nextImage} />}
+
+    <div class="prose-ed mt-16"><Content /></div>
+
+    {next && (
+      <a href={`/${lang}/projets/${next.slug}`} class="group mt-24 block border-t border-line pt-8">
+        <span class="label">{d.project.next}</span>
+        <span class="mt-3 flex items-center gap-4 font-display text-4xl transition-[transform,color] duration-300 ease-out group-hover:translate-x-2 group-hover:text-accent md:text-6xl">
+          {next.title}<Arrow dir="e" class="h-6 w-6 md:h-8 md:w-8" />
+        </span>
+      </a>
+    )}
+  </article>
+</Base>

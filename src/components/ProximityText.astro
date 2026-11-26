@@ -1,0 +1,18 @@
+---
+// Text whose letters thicken near the cursor (Variable Proximity). Needs the Geist variable font.
+interface Props { text: string }
+const { text } = Astro.props;
+const words = text.split(' ');
+---
+<span class="sr-only">{text}</span><span data-proximity style="font-variation-settings: 'wght' 300">
+  {words.map((w, i) => (
+    <span class="inline-block whitespace-nowrap" aria-hidden="true">{[...w].map((c) => <span data-l class="inline-block">{c}</span>)}{i < words.length - 1 && ' '}</span>
+  ))}
+</span>
+
+<script>
+  import { initProximity } from '../scripts/proximity.js';
+  let stop: (() => void) | undefined;
+  document.addEventListener('astro:page-load', () => { stop?.(); stop = initProximity(); });
+  document.addEventListener('astro:before-swap', () => { stop?.(); stop = undefined; });
+</script>

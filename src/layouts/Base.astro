@@ -90,7 +90,7 @@ const pageTitle = title ? `${title} — ${profile.name}` : d.meta.title;
       <button type="button" data-theme-set="dark" class="flex h-[76px] w-[22px] items-center justify-center gap-1 rounded-[4px] text-muted transition-colors duration-300 hover:text-fg [writing-mode:vertical-rl] rotate-180">{d.hero.dark}<svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
       </div>
     </div>
-    <main class="flex-1"><slot /></main>
+    <main class="flex-1 overflow-x-clip"><slot /></main>
     <footer class="border-t border-line">
       <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-8 md:px-16">
         <p class="label">{profile.name} · {new Date().getFullYear()}</p>

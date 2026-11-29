@@ -42,3 +42,72 @@ const chips = items.map((t) => {
     </div>
   </div>
 </div>
+
+<script>
+  // Auto-scrolling strip the visitor can also scroll by hand (touch, trackpad, wheel, mouse drag).
+  // Two identical groups: once past the first one, jump back by its width so the loop never ends.
+  function init() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const strips = [...document.querySelectorAll<HTMLElement>('.marquee')];
+    if (!strips.length) return;
+    const state = strips.map((el) => ({
+      el,
+      dir: el.classList.contains('marquee-reverse') ? -1 : 1,
+      dur: parseFloat(el.style.getPropertyValue('--dur')) || 40,
+      pos: 0,
+      held: false, // finger, mouse button or hover
+      idleUntil: 0, // pause a moment after a manual scroll
+    }));
+    const half = (s: (typeof state)[number]) => (s.el.querySelector('.marquee-group') as HTMLElement).offsetWidth;
+    const wrap = (s: (typeof state)[number]) => {
+      const w = half(s);
+      if (s.pos >= w) s.pos -= w;
+      if (s.pos <= 0) s.pos += w;
+    };
+
+    state.forEach((s) => {
+      const { el } = s;
+      if (s.dir < 0) { s.pos = half(s); el.scrollLeft = s.pos; }
+      const userScroll = () => { s.pos = el.scrollLeft; s.idleUntil = performance.now() + 1500; };
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') s.held = true; });
+      el.addEventListener('pointerleave', () => { s.held = false; s.idleUntil = performance.now() + 600; });
+      el.addEventListener('touchstart', () => { s.held = true; }, { passive: true });
+      el.addEventListener('touchend', () => { s.held = false; userScroll(); }, { passive: true });
+      el.addEventListener('wheel', userScroll, { passive: true });
+      el.addEventListener('scroll', () => { if (s.held || performance.now() < s.idleUntil) { s.pos = el.scrollLeft; wrap(s); if (Math.round(s.pos) !== el.scrollLeft) el.scrollLeft = s.pos; } }, { passive: true });
+
+      // Mouse drag (touch already scrolls natively)
+      let startX = 0, startPos = 0, moved = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        startX = e.clientX; startPos = el.scrollLeft; moved = false;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('dragging');
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!el.classList.contains('dragging')) return;
+        moved ||= Math.abs(e.clientX - startX) > 3;
+        s.pos = startPos - (e.clientX - startX); wrap(s);
+        el.scrollLeft = s.pos;
+      });
+      const stop = () => el.classList.remove('dragging');
+      el.addEventListener('pointerup', stop);
+      el.addEventListener('pointercancel', stop);
+    });
+
+    let last = performance.now(), raf = 0;
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 50) / 1000; last = now;
+      state.forEach((s) => {
+        if (s.held || now < s.idleUntil || s.el.classList.contains('dragging')) return;
+        s.pos += (s.dir * half(s) * dt) / s.dur; wrap(s);
+        s.el.scrollLeft = s.pos;
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    document.addEventListener('astro:before-swap', () => cancelAnimationFrame(raf), { once: true });
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>

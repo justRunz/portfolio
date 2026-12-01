@@ -10,7 +10,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@fontsource-variable/crimson-pro": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@phosphor-icons/core": "^2.1.1",
     "@tailwindcss/vite": "^4.3.5",

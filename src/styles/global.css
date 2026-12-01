@@ -1,7 +1,5 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
-@import "@fontsource-variable/crimson-pro/wght.css";
-@import "@fontsource-variable/crimson-pro/wght-italic.css";
 
 /* Dark is the default */
 :root {
@@ -13,6 +11,9 @@
   --muted: #8A9199;
   --accent: #B2D5E5;
   --accent-2: #A0BDDB;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 300ms;
+  --dur-slow: 600ms;
   color-scheme: dark light;
 }
 
@@ -43,6 +44,23 @@
 }
 
 @theme {
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 3.5rem;
+  --text-3xl--line-height: 1;
+  --text-display: clamp(3rem, 9vw, 9rem);
+  --text-display--line-height: 0.9;
   --color-bg: var(--bg);
   --color-bg-deep: var(--bg-deep);
   --color-surface: var(--surface);
@@ -51,8 +69,11 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 300ms;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Crimson Pro Variable", "Crimson Pro", Georgia, serif;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -82,27 +103,22 @@ body {
 }
 
 html { scroll-behavior: smooth; overflow-x: clip; } /* clip full-bleed backgrounds (100vw) */
-body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { font-size: var(--text-base); line-height: var(--text-base--line-height); -webkit-font-smoothing: antialiased; }
 ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 
 .label {
-  font-size: 11px;
+  font-size: var(--text-xs);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.glass {
+.panel {
   border-radius: 1rem;
-  /* Neutral tint of the text colour: blends with both themes instead of a coloured surface */
-  border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--fg) 4%, transparent), transparent 60%),
-    color-mix(in srgb, var(--fg) 2.5%, transparent);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
 }
 
 /* Underline that grows from the left on hover */
@@ -111,29 +127,19 @@ body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialias
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px, 100% 1px;
-  transition: background-size 400ms ease-out, color 300ms ease-out;
+  transition: background-size var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 .u-link:hover, .u-link:focus-visible { background-size: 100% 1px, 100% 1px; color: var(--accent); }
 
-.hero-glow {
-  background: radial-gradient(60% 60% at 90% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%);
-}
-
-/* Lightfall: fade out toward the bottom so it melts into the page */
-.lightfall-mask {
-  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
-}
-
-@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
-
 /* Markdown body */
 .prose-ed > * + * { margin-top: 1.25rem; }
-.prose-ed h2 { margin-top: 3.5rem; font-family: var(--font-display); font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.015em; }
-.prose-ed h3 { margin-top: 2.5rem; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: -0.01em; }
+.prose-ed h2 { margin-top: 3.5rem; font-family: var(--font-display); font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); letter-spacing: -0.015em; }
+.prose-ed h3 { margin-top: 2.5rem; font-family: var(--font-display); font-size: var(--text-xl); line-height: var(--text-xl--line-height); letter-spacing: -0.01em; }
 
-/* Display titles (Crimson Pro): slightly tightened tracking */
-.font-display { letter-spacing: -0.015em; }
+/* Display titles: Geist, tight and heavy; <em> = accent colour, not italic */
+.font-display { letter-spacing: -0.035em; font-weight: 600; }
+.font-display em { font-style: normal; color: var(--accent); }
+.prose-ed h2, .prose-ed h3 { font-weight: 600; }
 .prose-ed p, .prose-ed li { color: color-mix(in srgb, var(--fg) 82%, var(--muted)); }
 .prose-ed ul { list-style: none; padding: 0; }
 .prose-ed ul li { position: relative; padding-left: 1.5rem; }
@@ -147,12 +153,6 @@ body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialias
 .prose-ed img { border-radius: 0.75rem; border: 1px solid var(--line); }
 
 /* Hero */
-.hero-gradient {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 45%, var(--fg) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .theme-switch [aria-pressed="true"] { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
 
 /* Theme toggle: sun in dark (go light), moon in light (go dark) */
@@ -164,7 +164,7 @@ body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialias
   :root:not([data-theme="dark"]) .ti-moon { display: block; }
 }
 @keyframes scroll-line { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
-.scroll-line { animation: scroll-line 2.4s ease-in-out infinite; background: var(--muted); }
+.scroll-line { animation: scroll-line 2.4s var(--ease) infinite; background: var(--muted); }
 
 /* Theme switch reveal: keep the old page still, the new one is clipped in by JS */
 .theme-transition::view-transition-old(root),
@@ -185,8 +185,8 @@ body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialias
   padding: 0.6rem 1rem; border-radius: 0.5rem;
   /* Closer to the text colour than --muted: darker in light mode, lighter in dark mode */
   border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
-  color: color-mix(in srgb, var(--fg) 82%, var(--bg)); font-size: 0.875rem;
-  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+  color: color-mix(in srgb, var(--fg) 82%, var(--bg)); font-size: var(--text-sm);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
   --brand: var(--brand-d);
 }
 :root[data-theme="light"] .tech-chip { --brand: var(--brand-l); }
@@ -207,7 +207,6 @@ body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialias
 /* ───────── Scroll-driven animations (CSS only; browsers without support just show everything) ───────── */
 @supports (animation-timeline: view()) {
   @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
   /* Reading progress under the header */
   .scroll-progress {
@@ -216,30 +215,6 @@ body { font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialias
     animation: grow-x linear both; animation-timeline: scroll(root);
   }
 
-  /* Hero content drifts up and fades as you leave it; the light rain lags behind (parallax) */
-  @keyframes hero-exit { to { opacity: 0; transform: translateY(-10vh) scale(0.97); } }
-  @keyframes hero-parallax { to { transform: translateY(20vh); } }
-  .hero-exit { animation: hero-exit linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
-  .hero-parallax { animation: hero-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-
-  /* Separator lines draw themselves from the left */
-  .draw-line { position: relative; border-top-color: transparent !important; }
-  .draw-line::before {
-    content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
-    background: var(--line); transform-origin: left;
-    animation: grow-x linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
-  }
-  .draw-line-skip-first:first-child::before { display: none; }
-
-  /* Side entrances (stack rows) */
-  @keyframes from-left { from { opacity: 0; transform: translateX(-80px); } }
-  @keyframes from-right { from { opacity: 0; transform: translateX(80px); } }
-  .reveal-left, .reveal-right { animation: from-left linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-  .reveal-right { animation-name: from-right; }
-
-  /* Contact panel grows in */
-  @keyframes zoom-in { from { opacity: 0; transform: scale(0.94); } }
-  .reveal-zoom { animation: zoom-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

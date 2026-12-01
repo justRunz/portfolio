@@ -14,7 +14,7 @@ const projects = defineCollection({
     order: z.number(),
     featured: z.boolean(),
     icon: image().optional(),
-    // mockups (transparent device renders) sit on a glass panel; screens are raw phone screenshots; browser = website screenshot in a browser frame
+    // mockups (transparent device renders) sit on a flat panel; screens are raw phone screenshots; browser = website screenshot in a browser frame
     gallery: z.array(z.object({ src: image(), alt: z.string(), screen: z.boolean().default(false), browser: z.boolean().default(false) })).optional(),
   }),
 });

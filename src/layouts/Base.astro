@@ -68,7 +68,7 @@ const pageTitle = title ? `${title} — ${profile.name}` : d.meta.title;
     <ClientRouter />
   </head>
   <body class="flex min-h-[100dvh] flex-col">
-    <header class="sticky top-0 z-50 border-b border-line bg-bg">
+    <header class="sticky top-0 z-50 border-b border-line bg-bg/70 backdrop-blur-md">
       <div class="scroll-progress" aria-hidden="true"></div>
       <div class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 md:px-16">
         <a href={`/${lang}/`} class="font-display text-xl leading-none">{profile.name}</a>

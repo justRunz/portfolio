@@ -220,3 +220,5 @@ body { font-size: var(--text-base); line-height: var(--text-base--line-height); 
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
 }
+
+.bg-fade-mask { mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%); }

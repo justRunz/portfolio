@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import AsciiBg from '../../components/AsciiBg.astro';
 import Arrow from '../../components/Arrow.astro';
 import StickySection from '../../components/StickySection.astro';
 import StackMarquee from '../../components/StackMarquee.astro';
@@ -33,6 +34,7 @@ const container = 'mx-auto max-w-[1200px] px-6 md:px-16';
 ---
 <Base lang={lang}>
   <section id="hero" class="relative isolate overflow-hidden">
+    <AsciiBg />
 
     <!-- Left rail: theme + scroll -->
     <div class="absolute inset-y-0 left-3 z-10 hidden flex-col items-center justify-end pb-12 md:flex lg:left-5">
@@ -83,7 +85,7 @@ const container = 'mx-auto max-w-[1200px] px-6 md:px-16';
               <ProjectRow big href={href(featured.id)} index={1} {...featured.data} />
             </div>
           )}
-          <div class="border-b border-line">
+          <div>
             {rest.map((p, i) => <ProjectRow href={href(p.id)} index={i + 2} {...p.data} />)}
           </div>
           {projects.length === 0 && <p class="text-muted">{d.projects.empty}</p>}

@@ -1,0 +1,35 @@
+---
+// Gradient ASCII background. Place inside a `relative isolate overflow-hidden` parent.
+---
+<div data-ascii-bg class="bg-fade-mask pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+  <canvas class="absolute inset-0 block h-full w-full"></canvas>
+</div>
+
+<script>
+  import { mountGradientAscii } from '../scripts/gradient-ascii.js';
+
+  let stop: (() => void) | undefined;
+
+  function start() {
+    stop?.();
+    stop = undefined;
+    const bg = document.querySelector<HTMLElement>('[data-ascii-bg]');
+    const old = bg?.querySelector('canvas');
+    if (!bg || !old) return;
+    const canvas = old.cloneNode() as HTMLCanvasElement; // fresh WebGL context on every (re)mount
+    old.replaceWith(canvas);
+    const light = (document.documentElement.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')) === 'light';
+    stop = mountGradientAscii(bg, canvas, {
+      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+      color: light ? '#3E6A85' : '#FFFFFF',
+      opacity: light ? 0.25 : 0.12,
+      density: 0.45,
+      speed: 0.5,
+      characters: ' .:-=+x*',
+    });
+  }
+
+  document.addEventListener('astro:page-load', start);
+  document.addEventListener('themechange', start);
+  document.addEventListener('astro:before-swap', () => { stop?.(); stop = undefined; });
+</script>

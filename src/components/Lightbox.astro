@@ -3,13 +3,13 @@
 // Native <dialog>: Esc, focus trap and top layer for free. The image grows out of its thumbnail (FLIP).
 interface Props { close: string; prev: string; next: string }
 const { close, prev, next } = Astro.props;
-const btn = 'grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white/90 backdrop-blur-sm transition-colors duration-300 hover:border-white/60 hover:text-white';
+const btn = 'grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white/90 transition-colors  hover:border-white/60 hover:text-white';
 ---
 <dialog data-lightbox class="lightbox m-0 h-[100dvh] max-h-none w-screen max-w-none bg-transparent p-0">
-  <div class="relative flex h-full w-full flex-col items-center justify-center gap-5 px-4 py-16 md:px-24">
+  <div class="relative flex h-full w-full flex-col items-center justify-center gap-4 px-4 py-16 md:px-24">
     <img data-lb-img alt="" class="block max-h-[80dvh] max-w-full rounded-2xl object-contain shadow-2xl" />
     <p class="flex items-baseline gap-3 text-white/90">
-      <span data-lb-caption class="font-display text-lg italic md:text-xl"></span>
+      <span data-lb-caption class="font-display text-lg md:text-xl"></span>
       <span data-lb-count class="text-sm tabular-nums text-white/60"></span>
     </p>
     <button type="button" data-lb-close aria-label={close} class={`${btn} absolute right-4 top-4`}>
@@ -25,9 +25,9 @@ const btn = 'grid h-11 w-11 place-items-center rounded-full border border-white/
 </dialog>
 
 <style>
-  .lightbox::backdrop { background: rgb(0 0 0 / 0.82); backdrop-filter: blur(8px); }
-  .lightbox[open]::backdrop { animation: lb-fade 0.4s ease-out; }
-  .lightbox.closing::backdrop { opacity: 0; transition: opacity 0.35s ease-in; }
+  .lightbox::backdrop { background: rgb(0 0 0 / 0.82); }
+  .lightbox[open]::backdrop { animation: lb-fade var(--dur) var(--ease); }
+  .lightbox.closing::backdrop { opacity: 0; transition: opacity var(--dur) var(--ease); }
   @keyframes lb-fade { from { opacity: 0; } }
 </style>
 
@@ -74,16 +74,16 @@ const btn = 'grid h-11 w-11 place-items-center rounded-full border border-white/
       dialog.showModal(); // open first: show() measures the available space
       show(i);
       if (still()) return;
-      img.animate([{ transform: fromThumb(), borderRadius: '1.5rem' }, { transform: 'none' }], { duration: 550, easing: EASE });
-      chrome.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 250, easing: 'ease-out', fill: 'backwards' }));
+      img.animate([{ transform: fromThumb(), borderRadius: '1.5rem' }, { transform: 'none' }], { duration: 600, easing: EASE });
+      chrome.forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 250, easing: EASE, fill: 'backwards' }));
     };
 
     const close = () => {
       if (!dialog.open) return;
       if (still()) return dialog.close();
       dialog.classList.add('closing');
-      chrome.forEach((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' }));
-      img.animate([{ transform: 'none' }, { transform: fromThumb() }], { duration: 400, easing: EASE, fill: 'forwards' })
+      chrome.forEach((el) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }));
+      img.animate([{ transform: 'none' }, { transform: fromThumb() }], { duration: 600, easing: EASE, fill: 'forwards' })
         .finished.then(() => {
           dialog.close();
           dialog.classList.remove('closing');
@@ -94,10 +94,10 @@ const btn = 'grid h-11 w-11 place-items-center rounded-full border border-white/
 
     const step = (dir: number) => {
       if (still()) return show(index + dir);
-      img.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 24}px)` }], { duration: 160, easing: 'ease-in' })
+      img.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 24}px)` }], { duration: 300, easing: EASE })
         .finished.then(() => {
           show(index + dir);
-          img.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE });
+          img.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
         });
     };
 

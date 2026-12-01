@@ -23,9 +23,9 @@ const chips = items.map((t) => {
   };
 });
 ---
-<div class={reverse ? 'reveal-right' : 'reveal-left'}>
+<div class={'reveal'}>
   <p class="label mb-4">{label}</p>
-  <div class:list={['marquee', reverse && 'marquee-reverse']} style={`--dur:${duration}s`}>
+  <div class:list={['marquee', reverse && 'marquee-reverse']} style={`--marquee-dur:${duration}s`}>
     <div class="marquee-track">
       {[0, 1].map((copy) => (
         <ul class="marquee-group" aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -53,7 +53,7 @@ const chips = items.map((t) => {
     const state = strips.map((el) => ({
       el,
       dir: el.classList.contains('marquee-reverse') ? -1 : 1,
-      dur: parseFloat(el.style.getPropertyValue('--dur')) || 40,
+      dur: parseFloat(el.style.getPropertyValue('--marquee-dur')) || 40,
       pos: 0,
       held: false, // finger, mouse button or hover
       idleUntil: 0, // pause a moment after a manual scroll
